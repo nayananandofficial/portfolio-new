@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Arial,sans-serif">
+  <title>METEOR high-performance computing cluster</title>
+  <rect width="800" height="450" fill="#08182c"/>
+  <defs>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="skewY(-25)">
+      <path d="M52 0H0V52" stroke="#174164" fill="none"/>
+    </pattern>
+    <g id="rack" stroke="#78bfff" stroke-width="2" stroke-linejoin="round">
+      <path d="M0 0l86-38 74 34-86 38Z" fill="#37699e"/>
+      <path d="M74 34l86-38v176l-86 38Z" fill="#142f55"/>
+      <path d="M0 0l74 34v176L0 176Z" fill="#204677"/>
+      <g transform="translate(83 40) skewY(-24)">
+        <g transform="translate(0 0)"><rect width="68" height="20" rx="3" fill="#08182c"/><path d="M8 10h26" stroke="#5481ad"/><circle cx="57" cy="10" r="3" stroke="none" fill="#65ffe7"/></g>
+  <g transform="translate(0 27)"><rect width="68" height="20" rx="3" fill="#08182c"/><path d="M8 10h26" stroke="#5481ad"/><circle cx="57" cy="10" r="3" stroke="none" fill="#65ffe7"/></g>
+  <g transform="translate(0 54)"><rect width="68" height="20" rx="3" fill="#08182c"/><path d="M8 10h26" stroke="#5481ad"/><circle cx="57" cy="10" r="3" stroke="none" fill="#65ffe7"/></g>
+  <g transform="translate(0 81)"><rect width="68" height="20" rx="3" fill="#08182c"/><path d="M8 10h26" stroke="#5481ad"/><circle cx="57" cy="10" r="3" stroke="none" fill="#65ffe7"/></g>
+  <g transform="translate(0 108)"><rect width="68" height="20" rx="3" fill="#08182c"/><path d="M8 10h26" stroke="#5481ad"/><circle cx="57" cy="10" r="3" stroke="none" fill="#65ffe7"/></g>
+  <g transform="translate(0 135)"><rect width="68" height="20" rx="3" fill="#08182c"/><path d="M8 10h26" stroke="#5481ad"/><circle cx="57" cy="10" r="3" stroke="none" fill="#65ffe7"/></g>
+      </g>
+    </g>
+  </defs>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <text x="47" y="93" fill="#eff8ff" font-size="56" font-weight="bold" letter-spacing="5">METEOR</text>
+  <g fill="none" stroke="#48c4ff" stroke-width="3">
+    <path d="M-10 362l205-92 99 45 122-55M-10 399l205-92 99 45 122-55M96 450l103-46 66 30 152-68"/>
+    <path d="M605 70L768-4M652 79l165-74" stroke="#ffae64" stroke-linecap="round"/>
+  </g>
+  <circle cx="605" cy="70" r="8" fill="#ffbe79"/>
+  <use href="#rack" x="337" y="98"/>
+  <use href="#rack" x="446" y="148"/>
+  <use href="#rack" x="555" y="198"/>
+</svg>

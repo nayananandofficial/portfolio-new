@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Arial,sans-serif">
+  <title>FluxoBoard Kanban board with a task moving between lists</title>
+  <rect width="800" height="450" fill="#e5f2ef"/>
+  <text x="44" y="75" fill="#153c3c" font-size="50" font-weight="bold">FluxoBoard</text>
+  <g transform="translate(42 108)">
+    <rect width="226" height="306" rx="20" fill="#cce3de"/>
+    <circle cx="25" cy="34" r="7" fill="#627b96"/>
+    <text x="44" y="42" font-size="23" font-weight="bold" fill="#163f40">To do</text>
+    <g transform="translate(14 66)">
+      <rect width="198" height="106" rx="12" fill="white"/>
+      <path d="M20 23h44" stroke="#6181c8" stroke-width="11" stroke-linecap="round"/>
+      <path d="M20 51h151M20 71h66" stroke="#acc4c2" stroke-width="8" stroke-linecap="round"/>
+      
+    </g>
+    <g transform="translate(14 184)">
+      <rect width="198" height="106" rx="12" fill="white"/>
+      <path d="M20 23h44" stroke="#ffa565" stroke-width="11" stroke-linecap="round"/>
+      <path d="M20 51h151M20 71h96" stroke="#acc4c2" stroke-width="8" stroke-linecap="round"/>
+      
+    </g>
+  </g>
+  <g transform="translate(287 108)">
+    <rect width="226" height="306" rx="20" fill="#cce3de"/>
+    <circle cx="25" cy="34" r="7" fill="#df893e"/>
+    <text x="44" y="42" font-size="23" font-weight="bold" fill="#163f40">In progress</text>
+    <g transform="translate(14 66)">
+      <rect width="198" height="106" rx="12" fill="white"/>
+      <path d="M20 23h44" stroke="#ffa565" stroke-width="11" stroke-linecap="round"/>
+      <path d="M20 51h151M20 71h66" stroke="#acc4c2" stroke-width="8" stroke-linecap="round"/>
+      
+    </g>
+    <rect x="14" y="184" width="198" height="106" rx="12" stroke="#679c91" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+  </g>
+  <g transform="translate(532 108)">
+    <rect width="226" height="306" rx="20" fill="#cce3de"/>
+    <circle cx="25" cy="34" r="7" fill="#239979"/>
+    <text x="44" y="42" font-size="23" font-weight="bold" fill="#163f40">Done</text>
+    <g transform="translate(14 66)">
+      <rect width="198" height="106" rx="12" fill="white"/>
+      <path d="M20 23h44" stroke="#28ab8b" stroke-width="11" stroke-linecap="round"/>
+      <path d="M20 51h151M20 71h66" stroke="#acc4c2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M155 79l8 8 17-20" fill="none" stroke="#239979" stroke-width="5"/>
+    </g>
+    <g transform="translate(14 184)">
+      <rect width="198" height="106" rx="12" fill="white"/>
+      <path d="M20 23h44" stroke="#8d76c5" stroke-width="11" stroke-linecap="round"/>
+      <path d="M20 51h151M20 71h96" stroke="#acc4c2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M155 79l8 8 17-20" fill="none" stroke="#239979" stroke-width="5"/>
+    </g>
+  </g>
+  <g transform="translate(349 262) rotate(-8)">
+    <rect x="5" y="9" width="198" height="106" rx="13" fill="#143c3d" opacity=".18"/>
+    <rect width="198" height="106" rx="13" fill="#163f40"/>
+    <path d="M22 24h48" stroke="#ffaf6d" stroke-width="11" stroke-linecap="round"/>
+    <path d="M22 53h149M22 74h83" stroke="#ceece5" stroke-width="8" stroke-linecap="round"/>
+    <path d="M141 68l6 58 13-16 14 23 12-8-14-22 21-4Z" fill="white" stroke="#102f35" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

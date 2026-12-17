@@ -28,8 +28,8 @@ const fluxo: Project = {
     "Drag cards between Kanban lists, set due dates and break larger tasks into subtasks. Your board stays in order across sessions.",
   longDescription:
     "Trello-style Kanban task manager supporting Boards → Lists → Cards → Subtasks with persistent backend storage.\nBuilt using React (Vite) and Supabase (PostgreSQL) with a layered architecture (UI → Context → Services → DB).\nImplements drag-and-drop task management, optimistic UI updates, and normalized relational data models for scalable workflows.",
-  video: {url: "/videos/fluxoboard/Fluxoboardvid.mp4", poster: "/images/fluxoboard/fluxoPoster.png"},
-  image: "/images/fluxoboard/fluxo.png",
+  video: {url: "/videos/fluxoboard/Fluxoboardvid.mp4"},
+  image: "/images/fluxoboard.svg",
   images: [
     "/images/fluxoboard/fluxo1.png",
     "/images/fluxoboard/fluxo2.png",
@@ -60,10 +60,9 @@ const meteor: Project = {
     "A hardware catalog that takes visitors from animated product introductions to detailed processor, GPU and AI platform specifications.",
   longDescription:
     "A premium brand experience built for enterprise HPC hardware visibility.\nLeveraged Framer Motion to create a high-fidelity 'meteor' aesthetic with smooth scroll-triggered transitions.\nArchitected a comprehensive product routing system to manage complex technical specifications across processors, GPUs, and AI platforms.",
-  image: "/images/meteor/meteor-img1.webp", // Use a high-quality screenshot
+  image: "/images/meteor.svg",
   video: {
     url: "https://github.com/user-attachments/assets/3a2ce7bf-5dd8-48d6-a2b9-6833eca789a7",
-    poster: "/images/meteor/meteor-img1.webp"
   },
   images: [
     "/images/meteor/meteor-img2.webp",
@@ -95,7 +94,7 @@ const speakMind: Project = {
   longDescription:
     "Real-time voice interaction system handling speech-to-text, LLM processing, and text-to-speech output\nBuilt with a Node.js and Express backend to process async voice requests and manage response flow\nEngineered modular API services, validation, and state handling to maintain smooth conversation without latency breaks",
   video: {url: "", poster: ""},
-  image: "/images/speakmind/speakmind.png",
+  image: "/images/speakmind.svg",
   images: ["/images/speakmind/speakmind-1.png"],
   technologies: [
     "React",
