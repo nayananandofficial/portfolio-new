@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <title>Forum Agent turns a discussion thread into a summary</title>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#45405c"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#19172a"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <g font-family="Arial,sans-serif" font-weight="bold">
+    <text x="48" y="82" fill="#f8f6ff" font-size="48">Forum Agent</text>
+    <rect x="48" y="133" width="304" height="96" rx="20" fill="#393350"/>
+    <path d="M80 230v98h40" fill="none" stroke="#827997" stroke-width="4"/>
+    <rect x="110" y="272" width="242" height="110" rx="20" fill="#393350"/>
+    <text x="75" y="196" font-size="44" fill="#ffb078">?</text>
+    <path d="M137 171h177m-177 24h109m-99 112h162m-162 28h94" stroke="#cbc4df" stroke-width="11" stroke-linecap="round"/>
+    <path d="M384 253h61m-22-22 22 22-22 22" fill="none" stroke="#ffb078" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="480" y="133" width="272" height="249" rx="22" fill="#ede9ff"/>
+    <text x="513" y="199" font-size="36" fill="#34275b">Summary</text>
+    <path d="M518 245h191m-191 33h151m-151 33h172" stroke="#8667d5" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>

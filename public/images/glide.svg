@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <title>Glide route illustration from pickup to destination</title>
+  <defs>
+    <pattern id="streets" width="132" height="92" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+      <rect width="132" height="92" fill="#e4ebe7"/>
+      <path d="M0 0H132V92H0Z" fill="none" stroke="white" stroke-width="10"/>
+      <path d="M42 0V92M42 50H132" stroke="white" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <path fill="url(#streets)" d="M0 0H800V450H0z"/>
+  <path fill="#bbdec3" d="M0 260l90-36 41 101L0 378zM575 320l154-62 55 136-154 62z"/>
+  <path d="M395-30Q530 92 437 209T396 490" fill="none" stroke="#abd9ed" stroke-width="68"/>
+  <path d="M0 385L800 62" stroke="white" stroke-width="30"/>
+  <path d="M183 350l-26-64 367-148 32 79 121-49" fill="none" stroke="#093c36" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M183 350l-26-64 367-148 32 79 121-49" fill="none" stroke="#27dca5" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#093c36" stroke-width="8">
+    <circle cx="183" cy="350" r="15"/><rect x="664" y="155" width="26" height="26" rx="5"/>
+  </g>
+  <g fill="#093c36">
+    <rect x="40" y="36" width="185" height="80" rx="40"/>
+    <rect x="578" y="71" width="176" height="59" rx="16"/>
+    <rect x="216" y="322" width="131" height="56" rx="16"/>
+  </g>
+  <g font-family="Arial,sans-serif" fill="white" font-weight="bold">
+    <text x="77" y="93" font-size="48">Glide</text>
+    <text x="600" y="110" font-size="28">Drop-off</text>
+    <text x="236" y="359" font-size="28">Pickup</text>
+  </g>
+</svg>

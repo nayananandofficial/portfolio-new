@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
-import { PROJECTS } from '@/lib/constants';
+import { PROJECTS_BY_ROUTE as PROJECTS } from '@/lib/constants';
 import type { Metadata } from 'next';
 
 interface ProjectPageProps {
@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       '@type': 'Person',
       name: 'Nayan B Anand',
     },
-    url: `https://your-domain.com/projects/${project.slug}`,
+    url: `https://nay4n.vercel.app/projects/${project.slug}`,
   };
 
   return (
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="section-label">{project.category}</p>
           <h1 className="section-heading max-w-4xl">{project.title}</h1>
           <p className="section-copy max-w-3xl">{project.description}</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 empty:hidden">
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="button-primary">
                 Live demo <ArrowUpRight size={17} aria-hidden="true" />
