@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Doto, Outfit } from "next/font/google";
+import { Outfit } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
@@ -8,11 +8,6 @@ import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
-  subsets: ["latin"],
-});
-
-const doto = Doto({
-  variable: "--font-doto",
   subsets: ["latin"],
 });
 
@@ -85,7 +80,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${outfit.variable} ${doto.variable} antialiased`}>
+      <body className={`${outfit.variable} antialiased`}>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <ThemeProvider>
           <Navbar />

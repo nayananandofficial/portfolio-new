@@ -1,15 +1,14 @@
 import { Project } from "@/types";
 
+export const RESUME_URL =
+  "https://docs.google.com/document/d/194KKAOX1v8vjmr5ZxxO_iw_dAlI9vCMVRNK2RULc6r0/edit?tab=t.0";
+
 export const NAV_LINKS = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/about" },
   { name: "My Work", href: "/#projects" },
-  {
-    name: "Resume",
-    href: "https://docs.google.com/document/d/194KKAOX1v8vjmr5ZxxO_iw_dAlI9vCMVRNK2RULc6r0/edit?tab=t.0",
-    external: true,
-  },
   { name: "Contact", href: "/#contact" },
+  { name: "Résumé", href: RESUME_URL, external: true },
 ];
 
 export const CONTACT_EMAIL = "anandanayanofficial@gmail.com";
@@ -31,7 +30,7 @@ export const PROJECTS: Project[] = [
       "Trello-style Kanban system with real-time persistence and structured state management.",
     longDescription:
       "Trello-style Kanban task manager supporting Boards → Lists → Cards → Subtasks with persistent backend storage.\nBuilt using React (Vite) and Supabase (PostgreSQL) with a layered architecture (UI → Context → Services → DB).\nImplements drag-and-drop task management, optimistic UI updates, and normalized relational data models for scalable workflows.",
-    video: {url: "/videos/fluxoboard/Fluxoboardvid.mp4", poster: "/images/fluxoPoster.png"},
+    video: {url: "/videos/fluxoboard/Fluxoboardvid.mp4", poster: "/images/fluxoboard/fluxoPoster.png"},
     image: "/images/fluxoboard/fluxo.png",
     images: [
       "/images/fluxoboard/fluxo1.png",

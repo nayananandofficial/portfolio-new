@@ -40,109 +40,65 @@ Deployment (Vercel / Render)`;
 
 export default function AboutPage() {
   return (
-    <section className="page-wrap page-section pt-32 md:pt-36">
-      <div className="space-y-6 md:space-y-8">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr),minmax(320px,0.9fr)]">
-          <div className="surface-card rounded-[2rem] p-6 md:p-8">
-            <div className="space-y-5">
-              <p className="section-label">About</p>
-              <h1 className="section-heading max-w-3xl">
-                I build complete products with equal attention to clarity, usability,
-                and backend reliability.
-              </h1>
-              <div className="space-y-4">
-                {story.map((paragraph) => (
-                  <p key={paragraph} className="section-copy">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
+    <section className="page-wrap page-section space-y-12 md:space-y-16">
+      <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)] lg:gap-16">
+        <div className="space-y-5">
+          <p className="section-label">About me</p>
+          <h1 className="section-heading">From interface to database</h1>
+          <div className="space-y-4">
+            {story.map((paragraph) => (
+              <p key={paragraph} className="section-copy">{paragraph}</p>
+            ))}
           </div>
-
-          <div className="surface-card rounded-[2rem] p-5 md:p-6">
-            <div className="space-y-5">
-              <div className="relative aspect-[4/4.4] overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--background-strong)]">
-                <Image
-                  src="/profile(2).png"
-                  alt="Portrait of Nayan B Anand"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--secondary-soft)] p-4">
-                <p className="section-label">Currently Building</p>
-                <p className="mt-3 text-lg font-semibold text-[color:var(--foreground)]">
-                  SocialFlow
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[color:var(--muted)]">
-                  A cross-platform scheduling tool for creators who need cleaner
-                  workflows and less friction between planning and publishing.
-                </p>
-              </div>
-            </div>
+          <div className="mt-8 border-l-2 border-[var(--accent)] pl-5">
+            <p className="eyebrow">Currently building</p>
+            <h2 className="mt-2 text-xl font-semibold">SocialFlow</h2>
+            <p className="mt-1 leading-7 text-[color:var(--muted)]">
+              A cross-platform scheduling tool for creators who need cleaner
+              workflows and less friction between planning and publishing.
+            </p>
           </div>
         </div>
-
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr),minmax(0,0.9fr)]">
-          <div className="surface-card rounded-[2rem] p-6 md:p-8">
-            <div className="space-y-5">
-              <p className="section-label">Experience</p>
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[color:var(--foreground)] md:text-3xl">
-                    Full Stack Developer
-                  </h2>
-                  <span className="eyebrow text-xs text-[color:var(--muted-soft)]">
-                    Personal Projects
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  {experienceItems.map((item, index) => (
-                    <div
-                      key={item}
-                      className="rounded-[1.4rem] border border-[color:var(--line)] px-4 py-4"
-                    >
-                      <p className="eyebrow text-xs text-[color:var(--secondary)]">
-                        0{index + 1}
-                      </p>
-                      <p className="mt-2 text-[0.98rem] leading-7 text-[color:var(--muted)]">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="surface-card rounded-[2rem] p-6 md:p-8">
-            <div className="space-y-4">
-              <p className="section-label">Architecture Snippet</p>
-              <p className="section-copy">
-                I like systems that stay readable as they grow. This is the mental
-                model I usually optimize around.
-              </p>
-              <div className="rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--background-strong)] p-5">
-                <pre className="whitespace-pre-wrap text-sm leading-8 text-[color:var(--accent-strong)]">
-                  {architectureSnippet}
-                </pre>
-              </div>
-            </div>
-          </div>
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl">
+          <Image
+            src="/profile(2).png"
+            alt="Portrait of Nayan B Anand"
+            fill
+            priority
+            sizes="(min-width: 1100px) 384px, (min-width: 768px) 34vw, (min-width: 430px) 384px, 90vw"
+            className="object-cover"
+          />
         </div>
+      </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {strengths.map((item) => (
-            <article key={item.title} className="surface-card rounded-[1.8rem] p-6">
-              <p className="section-label">{item.title}</p>
-              <p className="mt-4 text-[1rem] leading-7 text-[color:var(--muted)]">
-                {item.body}
-              </p>
-            </article>
-          ))}
+      <div className="grid items-start gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
+        <div className="space-y-5">
+          <p className="section-label">Experience</p>
+          <h2 className="subheading">Full-stack developer</h2>
+          <h3 className="eyebrow">Personal projects</h3>
+          <ul className="section-copy list-disc space-y-3 pl-5 marker:text-[color:var(--accent)]">
+            {experienceItems.map((item) => <li key={item}>{item}</li>)}
+          </ul>
         </div>
+        <div className="surface-card space-y-5 p-6 md:p-8">
+          <h2 className="section-label">Architecture</h2>
+          <p className="section-copy">
+            I like systems that stay readable as they grow. This is the mental
+            model I usually optimize around.
+          </p>
+          <pre className="whitespace-pre-wrap text-sm leading-7 text-[color:var(--accent)]">
+            {architectureSnippet}
+          </pre>
+        </div>
+      </div>
+
+      <div className="grid gap-6 border-t border-[var(--line)] pt-10 md:grid-cols-3 md:gap-9">
+        {strengths.map((item) => (
+          <article key={item.title}>
+            <h2 className="text-xl font-semibold tracking-tight">{item.title}</h2>
+            <p className="section-copy mt-2">{item.body}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
