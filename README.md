@@ -1,28 +1,26 @@
 # nay4n
 
-Personal portfolio website of Nayan.
+Nayan B Anand’s portfolio of web applications, business websites and AI tools.
 
-Live site: [nayanba.com](https://nayanba.vercel.app/)
+[Live portfolio](https://nay4n.vercel.app/) · [Selected projects](https://nay4n.vercel.app/#projects) · [Landing page services](https://nay4n.vercel.app/services)
 
-This project showcases my work, projects, experiments, and ongoing journey in frontend engineering, product-focused web development, and AI-powered tools.
+## Explore the site
 
-Built with:
+- Browse case studies for Glide, METEOR, FluxoBoard, Forum Agent and SpeakMind.
+- See examples of business websites, including the [SouthSpice restaurant ordering demo](https://southspice.netlify.app/).
+- Review landing page pricing, deliverables and the project enquiry process.
 
-- Next.js
-- React
-- Tailwind CSS
+## Tech stack
 
-Hosted on:
-
-- Vercel
+Built with Next.js App Router, React, TypeScript and Tailwind CSS. Deployed on Vercel.
 
 ## Running locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Notes
+Open [localhost:3000](http://localhost:3000) in your browser.
 
-This portfolio is continuously updated as I build new projects, improve existing systems, and explore new ideas.
+Run `npm run lint` to check the code and `npm run build` to create a production build.

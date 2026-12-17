@@ -169,7 +169,7 @@ const archivedProjects: Project[] = [
     ],
     category: "Web Application UI (Demo)",
     githubUrl: "https://github.com/Visuals-Smart-Tech/SOUTHSPICE.git",
-    liveUrl: "https://www.southspice.visualstech.in/",
+    liveUrl: "https://southspice.netlify.app/",
     features: [
       "Dynamic menu browsing with category-based restaurant item discovery",
       "Cart management with quantity updates and aggregated order state",
