@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { SOCIAL_LINKS } from '@/lib/constants';
@@ -17,6 +18,10 @@ export default function Contact() {
         <h2 id="contact-heading" className="section-heading">Get in touch</h2>
         <p className="section-copy">I’m open to freelance work and product collaborations.</p>
         <EmailLink />
+        <p className="mt-4 text-[var(--muted)]">
+          Need a website for your business?{' '}
+          <Link className="button-text" href="/services">Explore my services →</Link>
+        </p>
       </div>
       <div className="social-links">
         {socialLinks.map(({ label, href, Icon }) => (

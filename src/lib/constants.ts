@@ -7,6 +7,7 @@ export const NAV_LINKS = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/about" },
   { name: "My Work", href: "/#projects" },
+  { name: "Services", href: "/services" },
   { name: "Contact", href: "/#contact" },
   { name: "Résumé", href: RESUME_URL, external: true },
 ];
