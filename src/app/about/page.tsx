@@ -1,4 +1,15 @@
 import Image from 'next/image';
+import { siteUrl } from '@/lib/site';
+
+export const metadata = {
+  title: 'About',
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About Nayan B Anand',
+    url: siteUrl('/about'),
+    images: [siteUrl('/profile(2).png')],
+  },
+};
 
 const strengths = [
   {

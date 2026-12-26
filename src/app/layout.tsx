@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { SITE_ORIGIN, siteUrl } from '@/lib/site';
 import "./globals.css";
 
 const outfit = Outfit({
@@ -26,7 +27,7 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nay4n.vercel.app/"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "Nayan B Anand | Software Developer",
     template: "%s | Nayan B Anand",
@@ -50,15 +51,15 @@ export const metadata: Metadata = {
     title: "Nayan B Anand | Software Developer",
     description:
       "Modern software developer portfolio showcasing product-driven web apps, UI/UX design, and clean frontend-to-backend solutions.",
-    url: "https://nay4n.vercel.app/",
+    url: siteUrl('/'),
     siteName: "Nayan B Anand Portfolio",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "https://nay4n.vercel.app/profile(2).png",
-        width: 1200,
-        height: 630,
+        url: siteUrl('/profile(2).png'),
+        width: 848,
+        height: 1264,
         alt: "Nayan B Anand | Software Developer Portfolio",
       },
     ],
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     title: "Nayan B Anand | Software Developer",
     description:
       "Modern software developer portfolio showcasing product-driven web apps, UI/UX design, and clean frontend-to-backend solutions.",
-    images: ["https://nay4n.vercel.app/profile(2).png"],
+    images: [siteUrl('/profile(2).png')],
   },
   manifest: "/site.webmanifest",
 };

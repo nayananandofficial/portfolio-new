@@ -1,0 +1,82 @@
+.table {
+  width: 100%;
+  margin-top: 1.75rem;
+  text-align: left;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.table :is(td, th) { padding: 1.4rem 1rem; vertical-align: top; }
+.table thead th { background: var(--tint); padding-block: 1rem; font-weight: 600; }
+.table tbody th { font-weight: 400; width: 28%; }
+.table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.table td:nth-child(3), .table td:nth-child(4) { font-weight: 600; font-size: 1.1rem; }
+.table td > span { display: none; }
+.table td:last-child { white-space: nowrap; }
+.table button { font-size: .95rem; padding-inline: .95rem; }
+
+@media (width < 68rem) {
+  .table, .table tbody { display: grid; background: transparent; border: none; overflow: visible; }
+  .table tbody { gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+  .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto auto;
+    gap: 1rem .5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+  .table tbody :is(td, th) { width: auto; padding: 0; }
+  .table tbody tr + tr > * { border: none; }
+  .table th, .table td:nth-child(2), .table td:last-child { grid-column: 1 / -1; }
+  .table td > span { display: block; font-size: .83rem; color: var(--muted); font-weight: 400; }
+  .table td:last-child > div { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .table button { padding-inline: .7rem; }
+}
+
+.dialog {
+  margin: auto;
+  width: min(36rem, 94vw);
+  max-height: 90dvh;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop { background: rgb(5 20 24 / 62%); }
+.dialog[data-calendar=true] {
+  width: min(68rem, 96vw);
+  max-height: 96dvh;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+.calendar {
+  display: block;
+  width: 100%;
+  height: clamp(22rem, calc(94dvh - 9rem), 44rem);
+  border: none;
+  border-radius: .8rem;
+  background: var(--background);
+}
+.dialog fieldset, .dialog fieldset div { min-width: 0; }
+.dialog label { display: block; font-weight: 500; }
+.dialog :is(input, select, textarea) {
+  margin-top: .35rem;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--background);
+  color: var(--foreground);
+  border-radius: .6rem;
+  padding: .65rem;
+  font-size: 1rem;
+}
+.dialog [aria-invalid=true] { border: 2px solid var(--accent); }
+.dialog button:disabled { opacity: .65; cursor: wait; }

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
 import { PROJECTS_BY_ROUTE as PROJECTS } from '@/lib/constants';
 import type { Metadata } from 'next';
+import { siteUrl } from '@/lib/site';
 
 interface ProjectPageProps {
   params: Promise<{
@@ -31,14 +32,16 @@ export async function generateMetadata({
 
   return {
     title: `${project.title} | Portfolio`,
+    alternates: { canonical: `/projects/${project.slug}` },
     description: project.description,
     openGraph: {
+      url: siteUrl(`/projects/${project.slug}`),
       title: project.title,
       description: project.description,
-      images: [project.image],
+      images: [siteUrl(project.image)],
       videos: project.video?.url
         ? {
-            url: project.video.url,
+            url: siteUrl(project.video.url),
             type: 'video/mp4',
           }
         : undefined,
@@ -65,13 +68,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description,
-    image: project.image,
-    video: project.video?.url,
+    image: siteUrl(project.image),
+    video: project.video?.url ? siteUrl(project.video.url) : undefined,
     author: {
       '@type': 'Person',
       name: 'Nayan B Anand',
     },
-    url: `https://nay4n.vercel.app/projects/${project.slug}`,
+    url: siteUrl(`/projects/${project.slug}`),
   };
 
   return (

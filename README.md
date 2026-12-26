@@ -2,7 +2,7 @@
 
 Nayan B Anand’s portfolio of web applications, business websites and AI tools.
 
-[Live portfolio](https://nay4n.vercel.app/) · [Selected projects](https://nay4n.vercel.app/#projects) · [Landing page services](https://nay4n.vercel.app/services)
+[Live portfolio](https://nay4n.dev/) · [Selected projects](https://nay4n.dev/#projects) · [Landing page services](https://nay4n.dev/services)
 
 ## Explore the site
 
@@ -12,7 +12,7 @@ Nayan B Anand’s portfolio of web applications, business websites and AI tools.
 
 ## Tech stack
 
-Built with Next.js App Router, React, TypeScript and Tailwind CSS. Deployed on Vercel.
+Built with Next.js App Router, React, TypeScript and Tailwind CSS. Deployed on Vercel with a custom domain managed through Cloudflare DNS.
 
 ## Running locally
 

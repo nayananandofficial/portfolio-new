@@ -1,31 +1,24 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Globe, Mail, Search, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/lib/constants';
+import { siteUrl } from '@/lib/site';
+import { deliveryEnabled } from '@/lib/enquiryDelivery';
+import { services, startingPrice, terms } from './catalogue';
+import { Actions, Enquiries } from './Enquiries';
+import styles from './services.module.css';
 
-const title = 'Landing page development from ₹5,000';
-const description = 'Get a responsive landing page for your business, including a contact form, basic SEO and deployment. See examples and discuss your project with Nayan B Anand.';
+const title = 'Web development services';
+const description = `Landing pages from ${startingPrice} for India and international clients respectively. Compare business websites, custom apps and website improvements.`;
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: 'website', images: ['/images/meteor/meteor-img1.webp'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/images/meteor/meteor-img1.webp'] },
+  alternates: { canonical: '/services' },
+  openGraph: { title, description, url: siteUrl('/services'), type: 'website', images: [siteUrl('/images/meteor/meteor-img1.webp')] },
+  twitter: { card: 'summary_large_image', title, description, images: [siteUrl('/images/meteor/meteor-img1.webp')] },
 };
-
-const enquiry = new URLSearchParams({
-  subject: 'Landing page enquiry',
-  body: 'Hi Nayan,\n\nI’d like to discuss a landing page.\n\nMy business: \nWhat I want visitors to do: \nPreferred launch date: \n\nThanks,\n',
-}).toString().replaceAll('+', '%20');
-const email = `mailto:${CONTACT_EMAIL}?${enquiry}`;
-
-const included = [
-  { icon: Smartphone, name: 'Responsive design', detail: 'A layout that fits phones, tablets and desktops.' },
-  { icon: Mail, name: 'Contact form', detail: 'Visitor enquiries delivered to your inbox.' },
-  { icon: Search, name: 'Basic SEO', detail: 'A page title, search description and clear headings.' },
-  { icon: Globe, name: 'Deployment', detail: 'I publish the page and test it at its live address.' },
-];
 
 const examples = [
   {
@@ -49,88 +42,127 @@ const examples = [
 ];
 
 const steps = [
-  ['Discuss', 'Tell me who you want to reach and what you want visitors to do. We’ll agree on the scope, price and timeline.'],
-  ['Design & develop', 'I build the page around your brand, write the code and connect the enquiry form.'],
-  ['Review & launch', 'You review a working preview. I make the agreed changes, test the form and publish the page.'],
+  ['Discuss', 'Share your goals, budget and timeline. I’ll prepare a fixed quote with the scope, exclusions and delivery dates.'],
+  ['Design & develop', 'Once you approve the quote and I confirm the agreed advance, I’ll design and build your project.'],
+  ['Review & launch', 'You review a working preview. I’ll make the agreed changes, test the result and help you launch.'],
+];
+
+const questions = [
+  ['How do regional prices work?', 'INR prices apply to clients in India. US dollar prices apply to international clients. Each region has its own starting prices, independent of exchange rates.'],
+  ['What costs extra?', 'Domain registration, paid hosting and third-party subscriptions may cost extra. Your quote will list what’s included and any separate costs.'],
+  ['Can I request changes?', 'Yes. We’ll agree on revisions before work starts. If the scope changes, I’ll confirm the updated cost and timing with you first.'],
+  ['Is maintenance a subscription?', 'The starting price covers a specific improvement. We can agree on ongoing support separately if you need it.'],
+  ['What happens on a discovery call?', 'In 15 minutes, we’ll talk through your goals, what you already have and which service fits. The call is free.'],
 ];
 
 export default function ServicesPage() {
+  const url = process.env.NEXT_PUBLIC_CAL_BOOKING_URL?.trim() || '';
+  const booking = /^https:\/\/cal\.com\/[\w-]+\/[\w-]+\/?$/.test(url) ? url : undefined;
   return (
-    <div className="page-wrap page-section space-y-16 md:space-y-24">
-      <header className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <div className="space-y-6">
-          <p className="section-label">Services</p>
-          <h1 className="text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">
-            Landing pages for <span className="text-[var(--accent)]">your business.</span>
-          </h1>
-          <p className="section-copy max-w-lg">
-            I design and build a professional, responsive page that explains what you offer and makes it easy for customers to get in touch.
-          </p>
-          <p className="text-xl">Starting at <strong className="text-3xl font-semibold">₹5,000</strong></p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a className="button-primary" href={email}>Discuss your project <ArrowUpRight size={18} aria-hidden /></a>
-            <a className="button-text" href="#examples">View my work <ArrowDown size={16} aria-hidden /></a>
+    <Enquiries booking={booking} enabled={deliveryEnabled}>
+      <div className="page-wrap page-section space-y-16 md:space-y-20">
+        <header className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+          <div className="space-y-5">
+            <p className="section-label">Services</p>
+            <h1 className="text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.05] font-semibold tracking-[-0.045em] text-balance">
+              Websites and apps <span className="text-[var(--accent)]">for your business.</span>
+            </h1>
+            <p className="section-copy max-w-lg">I build pages for new campaigns, websites for growing businesses and custom tools for teams. I also improve existing sites.</p>
+            <Actions />
           </div>
-        </div>
-        <section className="surface-card p-6 sm:p-8">
-          <h2 className="subheading">What’s included</h2>
-          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-            {included.map(({ icon: Icon, name, detail }) => (
-              <li key={name} className="flex items-start gap-4">
-                <span className="rounded-xl bg-[var(--tint)] p-3 text-[var(--accent)]"><Icon size={21} aria-hidden /></span>
-                <div>
-                  <h3 className="text-lg font-semibold">{name}</h3>
-                  <p className="text-[var(--muted)]">{detail}</p>
+          <aside className="rounded-3xl bg-[var(--tint)] p-6 sm:p-9">
+            <p className="eyebrow">Landing page development</p>
+            <p className="mt-3 text-[clamp(1.35rem,3vw,2.1rem)] font-semibold tracking-tight">From {startingPrice}*</p>
+            <p className="mt-2">India (INR) / International (USD)</p>
+            <p className="mt-5 border-t border-[var(--line-strong)] pt-4 text-sm leading-relaxed text-[var(--muted)]">{terms}</p>
+          </aside>
+        </header>
+
+        <section aria-labelledby="compare">
+          <h2 className="section-heading ruled-heading" id="compare">Compare services</h2>
+          <p className="section-copy mt-3">Starting prices are set separately for India and international clients.</p>
+          <table className={styles.table} aria-labelledby="compare">
+            <thead><tr>
+              <th scope="col">Service</th><th scope="col">Deliverables</th>
+              <th scope="col">India (from)</th><th scope="col">International (from)</th>
+              <th scope="col"><span className="sr-only">Contact</span></th>
+            </tr></thead>
+            <tbody>
+              {services.map(item => (
+                <tr key={item.id}>
+                  <th scope="row">
+                    <span className="block text-xl leading-tight font-semibold">{item.name}</span>
+                    <span className="mt-2 block text-[var(--muted)]">{item.summary}</span>
+                    <span className="mt-3 block text-sm font-medium text-[var(--accent)]">For {item.audience.toLowerCase()}</span>
+                  </th>
+                  <td><ul className="grid gap-1.5">
+                    {item.items.map(text => <li key={text} className="flex gap-2">
+                      <Check size={16} aria-hidden className="mt-1 shrink-0 text-[var(--accent)]" />{text}
+                    </li>)}
+                  </ul></td>
+                  <td><span>India (from)</span>{item.india}</td>
+                  <td><span>International (from)</span>{item.international}</td>
+                  <td><Actions compact service={item.id} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">{terms}</p>
+        </section>
+
+        <section id="examples" className="scroll-mt-28">
+          <h2 className="section-heading ruled-heading">Selected work</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {examples.map(({ name, image, detail, href }) => (
+              <article key={name} className="surface-card flex flex-col overflow-hidden">
+                <Image src={image} width={800} height={450} alt={`${name} website preview`}
+                  className="aspect-video w-full object-cover object-top" sizes="(min-width: 768px) 33vw, 90vw" />
+                <div className="flex grow flex-col items-start gap-3 p-5">
+                  <h3 className="text-2xl font-semibold tracking-tight">{name}</h3>
+                  <p className="section-copy">{detail}</p>
+                  <Link className="button-text mt-auto" href={href}>
+                    {href.startsWith('/') ? 'View project' : 'View on GitHub'}
+                    <span className="sr-only"> for {name}</span><ArrowUpRight size={16} aria-hidden />
+                  </Link>
                 </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="section-heading ruled-heading">How it works</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {steps.map(([name, detail], index) => (
+              <li key={name}>
+                <h3 className="mb-3 flex items-center gap-3 text-xl font-semibold">
+                  <span className="eyebrow" aria-hidden>0{index + 1}</span>{name}
+                </h3>
+                <p className="section-copy">{detail}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
-      </header>
 
-      <section id="examples" className="scroll-mt-28">
-        <h2 className="section-heading ruled-heading">Selected work</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {examples.map(({ name, image, detail, href }) => (
-            <article key={name} className="surface-card flex flex-col overflow-hidden">
-              <Image src={image} width={800} height={450} alt={`${name} website preview`}
-                className="aspect-video w-full object-cover object-top" sizes="(min-width: 768px) 33vw, 90vw" />
-              <div className="flex grow flex-col items-start gap-3 p-5">
-                <h3 className="text-2xl font-semibold tracking-tight">{name}</h3>
-                <p className="section-copy">{detail}</p>
-                <Link className="button-text mt-auto" href={href}>
-                  {href.startsWith('/') ? 'View project' : 'View on GitHub'}
-                  <span className="sr-only"> for {name}</span><ArrowUpRight size={16} aria-hidden />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section>
+          <h2 className="section-heading ruled-heading">Frequently asked questions</h2>
+          <div className="mt-6">
+            {questions.map(([question, answer]) => (
+              <details className="border-b border-[var(--line)] py-5" key={question}>
+                <summary className="cursor-pointer text-lg font-medium">{question}</summary>
+                <p className="section-copy mt-3 max-w-3xl">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
-      <section>
-        <h2 className="section-heading ruled-heading">How it works</h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
-          {steps.map(([name, detail], index) => (
-            <li key={name}>
-              <h3 className="mb-3 flex items-center gap-3 text-xl font-semibold">
-                <span className="eyebrow" aria-hidden>0{index + 1}</span>{name}
-              </h3>
-              <p className="section-copy">{detail}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="rounded-3xl bg-[var(--tint)] px-5 py-10 text-center sm:p-14">
-        <h2 className="section-heading">Let’s build your website.</h2>
-        <p className="section-copy mx-auto my-5 max-w-xl">
-          Landing pages start at ₹5,000. I’ll confirm the full quote before work begins.
-          Domain registration, paid hosting and extra features may cost more.
-        </p>
-        <a href={email} className="button-primary">Contact me to discuss your project <ArrowUpRight className="shrink-0" size={18} aria-hidden /></a>
-        <p className="mt-4 text-sm break-all text-[var(--muted)]">{CONTACT_EMAIL}</p>
-      </section>
-    </div>
+        <section className="rounded-3xl bg-[var(--tint)] px-6 py-10 sm:p-12">
+          <h2 className="section-heading">Tell me about your project.</h2>
+          <p className="section-copy mt-3 mb-5">Request a quote or discuss your goals on a free 15-minute discovery call.</p>
+          <Actions />
+          <a className="button-text mt-3 break-all" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+        </section>
+      </div>
+    </Enquiries>
   );
 }
